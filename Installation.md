@@ -6,10 +6,20 @@ Deploy the entire AI Runtime Manager (AIRM) workstation, system prerequisites, a
 
 ## ⚡ Quick-Start: Single-Command Installation
 
+### For Windows
+
 To deploy the entire stack automatically on any clean Windows machine, open a standard PowerShell terminal and paste the following command:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.com/rjmad1/AI-Runtime-Manager/main/install.ps1 | iex"
+```
+
+### For macOS / Linux
+
+To deploy the entire stack automatically on a Unix-like system, open a terminal and run the following command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/rjmad1/AI-Runtime-Manager/main/install.sh | bash
 ```
 
 ### What This Command Does:
@@ -25,9 +35,11 @@ powershell -ExecutionPolicy Bypass -Command "irm https://raw.githubusercontent.c
 
 If you have downloaded the repository as a ZIP archive:
 
-1.  **Extract the archive** to your desired folder (e.g. `C:\AI-Runtime-Manager`).
-2.  **Open the folder** in File Explorer.
-3.  **Double-click `Install.bat`** to run the bootstrapping process.
+1.  **Extract the archive** to your desired folder (e.g. `C:\AI-Runtime-Manager` or `~/AI-Runtime-Manager`).
+2.  **Open the folder** in File Explorer or your terminal.
+3.  **Run the bootstrapper**:
+    *   **Windows**: Double-click `Install.bat`.
+    *   **macOS / Linux**: Run `chmod +x install.sh` and then `./install.sh`.
 4.  Once the terminal completes the silent prerequisite check, it will automatically open the **Web Guided Setup** in your default web browser (`http://127.0.0.1:8500`).
 
 ---
@@ -39,6 +51,6 @@ Once the browser assistant dashboard opens:
 1.  **System Specs Review**: Verify your automatically discovered hardware tier, GPU, and system resources.
 2.  **Enter Provider API Keys**: Select the tabs for your enabled providers (e.g., Gemini, Groq) and input your credentials.
     *   Click **Save & Validate** to test key connectivity in real-time.
-    *   AIRM saves valid keys directly to your secure Windows environment registry.
+    *   AIRM saves valid keys securely to your local environment (Windows Registry or `~/.airm_env` on Unix).
 3.  **Enable Local Models**: If Ollama is running, select any local models you wish to use. The UI will indicate whether your VRAM supports them.
 4.  **Click 'Launch Auto Installation'**: AIRM will compile LiteLLM configs, sync OpenClaw gateways, and boot up both background service daemons. You can close the browser setup page once finalized.

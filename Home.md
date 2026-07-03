@@ -1,6 +1,6 @@
 # Welcome to the AI Runtime Manager (AIRM) Wiki!
 
-AIRM is an enterprise-grade, zero-touch, self-healing Windows installer and daemon management center for OpenClaw, LiteLLM, and Ollama.
+AIRM is an enterprise-grade, zero-touch, self-healing cross-platform (Windows, macOS, Linux) installer and daemon management center for OpenClaw, LiteLLM, and Ollama.
 
 ### 📖 Wiki Navigation
 
